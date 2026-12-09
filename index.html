@@ -339,13 +339,14 @@ body::before{background:radial-gradient(62vw 60vh at 82% 16%,#ff146488 0,transpa
 .lips svg{display:block;width:100%;height:auto}
 .thirteen{color:#5b4a63}
 
+/* последняя карточка широкой полосой: выключено 09.12.2026 по просьбе Вадима («как у всех, не вытянутую»). Вернуть — добавить класс wide-last к .grid */
 @media (min-width:761px){
-  .card:last-child{grid-column:span 3;flex-direction:row;transform:none!important;border-color:var(--gold)}
-  .card:last-child .card-art{flex:0 0 33.333%;width:33.333%;align-self:center}
-  .card:last-child .card-txt{align-self:center;padding:clamp(16px,3vw,40px)}
-  .card:last-child .card-txt::before{content:"Последний подарок года";display:block;margin-bottom:10px;font:500 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-  .card:last-child .card-who{font-size:clamp(1.5rem,3.4vw,2.9rem)}
-  .card:last-child .card-song{font-size:1.2rem}
+  .grid.wide-last .card:last-child{grid-column:span 3;flex-direction:row;transform:none!important;border-color:var(--gold)}
+  .grid.wide-last .card:last-child .card-art{flex:0 0 33.333%;width:33.333%;align-self:center}
+  .grid.wide-last .card:last-child .card-txt{align-self:center;padding:clamp(16px,3vw,40px)}
+  .grid.wide-last .card:last-child .card-txt::before{content:"Последний подарок года";display:block;margin-bottom:10px;font:500 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .grid.wide-last .card:last-child .card-who{font-size:clamp(1.5rem,3.4vw,2.9rem)}
+  .grid.wide-last .card:last-child .card-song{font-size:1.2rem}
 }
 @media (max-width:760px){
   .tracks .sec-head{min-height:0;padding-right:96px}

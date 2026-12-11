@@ -928,7 +928,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N = DEFAULT_SLOTS.length;
-const KEY = 'promoushen2027.v3';
+/* v4: в браузерах застревала старая сохранёнка со всеми «На сайте» = выкл (обложки пропадали).
+   Поднимаем версию ключа — состояние начинается заново, обложки снова видны. */
+const KEY = 'promoushen2027.v4';
 /* ник сменили, а в браузерах лежит старый: меняем только его, правки штаба не трогаем */
 const RENAMED = {'Dj Денис Аршавин':'Dj Denis Arshavin'};
 /* выкладку перенесли: старые сроки по умолчанию меняем, свои сроки из штаба не трогаем */

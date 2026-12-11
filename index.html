@@ -443,6 +443,31 @@ button.face-pic:hover .pl,button.face-pic:focus-visible .pl,.face.on .pl{opacity
   .hand{transition:none}
 }
 
+/* Яркий блок «скачать весь пак целиком» (11.12.2026, просьба Вадима: «вверху, яркая и красивая»).
+   Стоит в первом экране под кнопками; в день сборки превращается в кнопку со ссылкой на Яндекс Диск.
+   Ссылка и день — в data.js (PACK_LINK, PACK_DAY), ничего тут править не надо. */
+.pack{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;padding:12px 14px;border-radius:18px;
+  background:linear-gradient(100deg,#ffd21f,#ffb02e 60%,#ff8a1f);color:#3a0016;
+  box-shadow:0 16px 38px #00000061,0 0 0 2px #ffffff3d}
+.pack-ico{flex:none;width:46px;height:46px}
+.pack-ico svg{display:block;width:100%;height:100%}
+.pack-tx{flex:1 1 180px;min-width:0}
+.pack-tx b{display:block;font:400 clamp(1.02rem,1.5vw,1.28rem)/1.2 var(--disp)}
+.pack-s{display:block;margin-top:4px;font-size:.85rem;line-height:1.35;color:#5c1a00}
+.pack-t{font:500 .85rem var(--mono);font-variant-numeric:tabular-nums;color:#3a0016;white-space:nowrap}
+.pack-badge,.pack-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:42px;padding:.5em 1.05em;
+  border-radius:999px;background:#3a0016;color:#ffd21f;font:500 .9rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pack .btn{background:#3a0016;color:#ffd21f;box-shadow:0 10px 24px #00000066;font:600 1rem/1 var(--body);text-transform:none;letter-spacing:0}
+.pack .btn:hover{background:#6a0026;color:#fff}
+.pack-go{background:linear-gradient(100deg,#ffe27a,#ffd21f 55%,#ff9a1f)}
+.pack-go .pack-btn{animation:packpulse 2.2s ease-in-out infinite}
+@keyframes packpulse{50%{box-shadow:0 0 0 9px #3a00161f,0 10px 24px #00000066}}
+@media (max-width:760px){
+  .pack{padding:12px}
+  .pack-tx{flex:1 1 100%;order:2}
+  .pack-badge,.pack-btn{order:3;flex:1 1 100%}
+}
+
 /* прошлогодний пак */
 .pastlist{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,90px) 16px}
 .pastlist #pastMix{margin:4px 0 22px}
@@ -519,6 +544,8 @@ if (location.protocol !== 'file:') {
           <button class="btn btn-hot" id="heroPlay" type="button">Включить микс прошлой зимы</button>
           <a class="btn btn-ghost" href="#pastlist">▶ Треки прошлой зимы</a>
         </div>
+        <!-- весь пак одним архивом: ссылка и день сборки — в data.js (PACK_LINK, PACK_DAY) -->
+        <div class="pack" id="pack"></div>
       </div>
       <div class="deck" id="dial"></div>
       <div class="hero-names" id="heroNames"></div>
@@ -585,7 +612,7 @@ if (location.protocol !== 'file:') {
       <h2><span class="script">С наступающим!</span></h2>
       <p class="lead">Счастья, здоровья и исполнения задуманного. Жару принесём сами.</p>
       <div class="cta cta-center">
-        <span class="btn btn-off" aria-disabled="true">Скачать весь пак — откроется 20 декабря</span>
+        <a class="btn btn-off" id="packFinalBtn" aria-disabled="true">Скачать весь пак — откроется 21 декабря</a>
         <a class="btn btn-ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20PROMO%D1%83%D1%88%D0%B5%D0%BD%202027&amp;dates=20261214T090000Z/20261214T093000Z" target="_blank" rel="noopener">Напомнить в календаре</a>
       </div>
     </section>
@@ -674,6 +701,11 @@ const COVER_IMG = {"11tiko":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 const FIRST_DROP = new Date(2026, 11, 14, 0, 0, 0);   // первый день выкладки
 const DROPS = [3, 3, 3, 2, 3, 3, 3];                           // сколько треков выходит в каждый из дней: с 14 по 20 декабря
 const GATE_CODE = '2323';                             // демо-код штаба. Это декорация, а не защита.
+
+// Пак целиком: ссылка на Яндекс Диск и день, когда соберутся все работы.
+// Пока ссылка пустая, блок наверху честно говорит, что архив ещё собирается.
+const PACK_LINK = '';                                 // ← сюда ссылку на папку с паком (Яндекс Диск), когда всё выложат
+const PACK_DAY  = new Date(2026, 11, 21, 0, 0, 0);    // 21 декабря: после последнего подарка пак готов целиком
 
 // Ники — с баннера и страницы прошлого сборника. Песни, стили и статусы расставлены УСЛОВНО, для показа.
 // demo — номер наброска звука, art — номер обложки. Настоящие ремиксы заменят demo ссылкой на файл.
@@ -894,6 +926,14 @@ function crackerSvg(){
   return `<svg viewBox="0 0 210 112" aria-hidden="true"><path d="M8 24l44 20v24L8 88z" fill="${C.gold}"/><path d="M202 24l-44 20v24l44 20z" fill="${C.gold}"/><rect x="48" y="30" width="114" height="52" rx="10" fill="${C.red}"/><path d="M70 30l-12 52M100 30L88 82M130 30l-12 52M158 30l-12 52" stroke="${C.cream}" stroke-width="7"/><rect x="48" y="30" width="114" height="52" rx="10" fill="none" stroke="${C.cream}" stroke-width="3"/></svg>`;
 }
 
+// Иконка блока «скачать весь пак»: стрелка в лоток. Тёмный круг — под золотую карточку первого экрана.
+function packSvg(){
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#3a0016"/>
+  <path d="M24 10v15" stroke="${C.cream}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M16 18l8 8 8-8" fill="none" stroke="${C.cream}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 30v6a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3v-6" fill="none" stroke="${C.gold}" stroke-width="5" stroke-linecap="round"/></svg>`;
+}
+
 function legSvg(){return `<svg viewBox="30 -70 250 770" aria-hidden="true">${BOOT}</svg>`}
 function lipsSvg(){return `<svg viewBox="0 0 200 124" aria-hidden="true">${LIPS('#ff1464','#ffd6e4',0,0,1)}</svg>`}
 
@@ -1023,6 +1063,35 @@ function tickCount(){
   const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
   const p=n=>String(n).padStart(2,'0');
   $('count').innerHTML=[[d,'дней'],[p(h),'часов'],[p(m),'минут'],[p(s),'секунд']].map(([n,l])=>`<div class="cell"><b>${n}</b><span>${l}</span></div>`).join('');
+}
+
+/* ---------- весь пак одним архивом: яркий блок наверху и та же кнопка в финале ---------- */
+/* Состояния: wait — пак ещё собирается (до PACK_DAY), go — ссылка есть, soon — день настал, а ссылку ещё не вписали. */
+const packLeft = () => PACK_DAY - Date.now();
+const packStateOf = () => packLeft() > 0 ? 'wait' : PACK_LINK ? 'go' : 'soon';
+const packClock = () => {const t=Math.max(0,packLeft()),p=n=>String(n).padStart(2,'0');
+  return `${Math.floor(t/864e5)} дн. ${p(Math.floor(t/36e5)%24)}:${p(Math.floor(t/6e4)%60)}:${p(Math.floor(t/1e3)%60)}`};
+let packState='';
+function renderPack(){
+  const el=$('pack');if(!el)return;
+  packState=packStateOf();el.className='pack pack-'+packState;
+  const day=esc(dayLabel(PACK_DAY)),ico=`<span class="pack-ico" aria-hidden="true">${packSvg()}</span>`;
+  el.innerHTML=packState==='go'
+    ? ico+`<span class="pack-tx"><b>Весь пак одним архивом</b><span class="pack-s">Все работы пака на Яндекс Диске. Скачивай и ставь в новогодний сет.</span></span>
+      <a class="btn pack-btn" href="${esc(PACK_LINK)}" target="_blank" rel="noopener">Скачать пак</a>`
+    : packState==='wait'
+    ? ico+`<span class="pack-tx"><b>Скачать весь пак целиком</b><span class="pack-s">Соберём на Яндекс Диске одним архивом — осталось <span class="pack-t" id="packClock">${packClock()}</span>.</span></span>
+      <span class="pack-badge">${day}</span>`
+    : ico+`<span class="pack-tx"><b>Весь пак одним архивом</b><span class="pack-s">Архив собираем. Ссылка появится здесь же — заглядывайте.</span></span>
+      <span class="pack-badge">скоро</span>`;
+  const b=$('packFinalBtn');if(!b)return;
+  if(packState==='go'){b.className='btn btn-hot';b.href=PACK_LINK;b.target='_blank';b.rel='noopener';b.removeAttribute('aria-disabled');b.textContent='Скачать весь пак целиком'}
+  else{b.className='btn btn-off';b.removeAttribute('href');b.removeAttribute('target');b.removeAttribute('rel');b.setAttribute('aria-disabled','true');
+    b.textContent=packState==='wait'?`Скачать весь пак — откроется ${day}`:'Скачать весь пак — архив собирается'}
+}
+function tickPack(){
+  if(packStateOf()!==packState)return renderPack();
+  const c=$('packClock');if(c)c.textContent=packClock();
 }
 
 /* ---------- проигрыватель: плеер PromoDJ ---------- */
@@ -1202,7 +1271,8 @@ $('sneg').innerHTML=snegSvg();
 buildTicker();
 route();
 tickCount();
-setInterval(tickCount,1000);
+renderPack();
+setInterval(()=>{tickCount();tickPack()},1000);
 snow();
 
 // плашка про cookies Метрики: показать один раз, после «Понятно» больше не появляется

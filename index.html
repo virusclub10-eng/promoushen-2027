@@ -1176,10 +1176,12 @@ let mixState='';
 function mixNote(){
   mixState=mixStateOf();
   const d=esc(dayLabel(MIX_DAY)),t=esc(MIX_TITLE);
+  /* Вадим, 14.12.2026: подпись микса под блоком архива — только дата, без объяснений.
+     Было: «Новогодний PROMOушен 2027 mix: DJ Calypso сведёт все работы сборника и выложит 22 декабря.» */
   return mixState==='go'
     ? `<span class="pack-mix">или послушать всё одним сетом — <a href="${esc(MIX_LINK)}" target="_blank" rel="noopener">${t}</a></span>`
     : MIX_DAY-Date.now()>0
-    ? `<span class="pack-mix">${t}: DJ Calypso сведёт все работы сборника и выложит ${d}.</span>`
+    ? `<span class="pack-mix">${t}: ${d}</span>`
     : `<span class="pack-mix">${t}: ссылка появится здесь, как только DJ Calypso его выложит.</span>`;
 }
 function renderPack(){

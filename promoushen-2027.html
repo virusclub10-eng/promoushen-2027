@@ -422,11 +422,16 @@ body{--beat:.5}
 .player{width:min(980px,calc(100vw - 24px))}
 .pl-info{flex:0 1 240px}
 .pl-frame{flex:1 1 300px;min-width:0;height:70px;border:0;border-radius:8px;background:#fff}
-button.face-pic{display:block;position:relative;width:100%;padding:0;cursor:pointer;color:#fff}
-.face-pic .pl{position:absolute;inset:0;display:grid;place-items:center;background:#0007;font-size:2rem;opacity:0;transition:opacity .15s}
-button.face-pic:hover .pl,button.face-pic:focus-visible .pl,.face.on .pl{opacity:1}
+/* Круг с лицом — ссылка на страницу артиста на PromoDJ (14.12.2026). Раньше это была кнопка
+   прослушивания со значком ▶; правила для неё оставлены закомментированными, чтобы вернуть,
+   если круг снова станет кнопкой. */
+a.face-pic{display:block;width:100%;text-decoration:none;color:#fff}
+a.face-pic:hover,a.face-pic:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* button.face-pic{display:block;position:relative;width:100%;padding:0;cursor:pointer;color:#fff}
+   .face-pic .pl{position:absolute;inset:0;display:grid;place-items:center;background:#0007;font-size:2rem;opacity:0;transition:opacity .15s}
+   button.face-pic:hover .pl,button.face-pic:focus-visible .pl,.face.on .pl{opacity:1}
+   @media (hover:none){button.face-pic .pl{opacity:.75;background:none;place-items:end center;font-size:1.2rem;padding-bottom:8px;text-shadow:0 1px 4px #000}} */
 .face.on .face-pic{border-color:#e0102f}
-@media (hover:none){button.face-pic .pl{opacity:.75;background:none;place-items:end center;font-size:1.2rem;padding-bottom:8px;text-shadow:0 1px 4px #000}}
 @media (max-width:1000px){.sneg{position:relative;right:auto;margin:0 auto 18px;width:min(66vw,280px)}}
 @media (max-width:760px){
   .hero-img{width:100%;height:78vw;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);-webkit-mask-composite:source-over;mask-image:linear-gradient(180deg,#000 62%,transparent);mask-composite:add;object-position:62% 0}
@@ -1105,8 +1110,12 @@ function renderSite(){
   openCard=null;
   $('heroNames').innerHTML=S.slots.filter(s=>s.who).map(s=>`<span>${esc(s.who)}</span>`).join('');
   $('names').innerHTML=S.slots.map((s,i)=>{
-    const c=CREW[DEFAULT_SLOTS[i].who]||{},tr=trackOf(i);
-    const pic=tr?`<button class="face-pic" type="button" data-i="${i}" aria-label="Послушать, как звучит ${esc(s.who)}">${face(i)}<span class="pl" aria-hidden="true">▶</span></button>`:`<div class="face-pic">${face(i)}</div>`;
+    const c=CREW[DEFAULT_SLOTS[i].who]||{};
+    /* Круг с лицом ведёт на страницу артиста на PromoDJ — и он, и ник под ним. Раньше круг был кнопкой
+       «послушать, как звучит» и включал прошлогодний трек артиста: Вадим, 14.12.2026 — «Почему я жму
+       тут и начинает играть музыка? Должна открываться страница автора на Promodj!». Прошлое слушают
+       в блоке «Прошлый сборник» (кнопка «Прошлый» в шапке и список там же). */
+    const pic=s.url?`<a class="face-pic" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="Страница ${esc(s.who)} на PromoDJ">${face(i)}</a>`:`<div class="face-pic">${face(i)}</div>`;
     const nick=s.url?`<a class="face-n" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.who)}</a>`:`<span class="face-n">${esc(s.who)}</span>`;
     return `<div class="face${i===current?' on':''}" data-i="${i}">${pic}${nick}${c.bio?`<p>${esc(c.bio)}</p>`:''}</div>`;
   }).join('');
@@ -1167,7 +1176,9 @@ $('grid').addEventListener('click',e=>{
 
 function buildTicker(){const one=TICKER.concat(S.slots.map(s=>s.who)).map(t=>`<span>${esc(t)}</span><span>✶</span>`).join('');$('ticker').innerHTML=one+one}
 
-$('names').addEventListener('click',e=>{const b=e.target.closest('button.face-pic');if(b)play(+b.dataset.i)});
+/* Клик по кругу с лицом звук больше не включает: круг и ник под ним открывают страницу артиста
+   на PromoDJ (Вадим, 14.12.2026). Обработчик кнопки прослушивания снят вместе с самой кнопкой;
+   прошлогодние треки листаются в блоке «Прошлый сборник» (см. playPast и #pastList). */
 
 /* ---------- отсчёт ---------- */
 function tickCount(){

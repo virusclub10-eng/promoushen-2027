@@ -398,7 +398,7 @@ body::before{background:radial-gradient(62vw 60vh at 82% 16%,#ff146488 0,transpa
 }
 .names{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 16px;font:400 1rem/1.3 var(--body);text-transform:none}
 @media (min-width:761px){.hero-names{max-width:calc(100% - clamp(190px,23vw,330px))}}
-.face{flex:0 0 clamp(132px,14.6%,190px);min-width:0;text-align:center}
+.face{flex:0 0 calc((100% - (var(--cols) - 1) * 16px) / var(--cols));max-width:190px;min-width:0;text-align:center}
 .face-pic{aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--night);background:var(--night);box-shadow:6px 6px 0 #e0102f}
 .face:nth-child(3n+2) .face-pic{box-shadow:6px 6px 0 #2d1bff}
 .face:nth-child(3n) .face-pic{box-shadow:6px 6px 0 #ff1464}
@@ -407,8 +407,13 @@ body::before{background:radial-gradient(62vw 60vh at 82% 16%,#ff146488 0,transpa
 .names a.face-n:hover{color:#e0102f}
 .face p{margin-top:3px;font-size:.82rem;line-height:1.3;color:#3a2600}
 @media (max-width:760px){.face{flex-basis:calc(50% - 8px)}}
-/* ровные ряды артистов: колонок столько, чтобы ряды выходили полными (Вадим: «вверху много, внизу мало») */
-#names{display:grid;grid-template-columns:repeat(var(--cols,10),minmax(0,190px));justify-content:center;--cols:10}
+/* Ряды артистов: колонок столько, чтобы ряды выходили полными (Вадим, 12.12.2026: «вверху много, внизу мало»),
+   а неполный ряд стоит по центру (Вадим, 14.12.2026: «аватарки сделай по центру (нижний ряд)»).
+   На сетке (grid) хвост ряда всегда прижат влево — на скриншоте шесть аватарок стояли слева под десятью.
+   Поэтому здесь flex: он центрирует каждый ряд сам, а ровный шаг колонок даёт ширина контейнера,
+   посчитанная по числу колонок. Число колонок задаётся переменной --cols и меняется в медиазапросах ниже. */
+#names{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 16px;--cols:10;
+  max-width:calc(var(--cols) * 190px + (var(--cols) - 1) * 16px);margin-inline:auto}
 @media (max-width:1699px){#names{--cols:5}}
 @media (max-width:999px){#names{--cols:4}}
 @media (max-width:760px){#names{--cols:2}}

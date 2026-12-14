@@ -877,15 +877,17 @@ const FORTUNES = [
   'В этом году на танцполе смотреть будут на тебя.',
 ];
 
-// Новые треки пака на PromoDJ: ник -> [номер трека, название, ссылка на файл (необязательно)].
+// Новые треки пака на PromoDJ: ник -> [номер трека, название, ссылка на файл, адрес страницы трека].
 // Третьим элементом — ссылка, откуда качать (Яндекс Диск и т.п.): она станет кнопкой «Скачать» в карточке.
 // Без неё кнопка ведёт на страницу трека на PromoDJ — там качает сам автор, если разрешил.
+// Четвёртым — адрес страницы трека (форма /ник/tracks/номер): по /tracks/<номер> без ника PromoDJ
+// уводит в общий раздел «Треки» вместо страницы автора (это ловил посетитель 14.12.2026).
 const NEW_TRACKS = {
   /* название взяли со страницы PromoDJ, тире поставили длинное — как в остальных карточках пака */
-  'Makhno':['8009394','Купина x PSPROJECT — Русский Новый год (Makhno Blend)'],
-  'DJ Serzhikwen':['8009390','Стрелки x Silver Ace, Alexx Slam, DJ Baur — Новогодняя (Dj Serzhikwen Blend)'],
-  '11TiKO':['8009411','Ольга Серябкина x Sasha First — Эта Зима (11TiKO Blend)'],
-  'Menatara':['8009496','Хабиб — Ой мороз (Menatara & Denis Misharov Remix)'],
+  'Makhno':['8009394','Купина x PSPROJECT — Русский Новый год (Makhno Blend)','','https://promodj.com/al.makhno/tracks/8009394'],
+  'DJ Serzhikwen':['8009390','Стрелки x Silver Ace, Alexx Slam, DJ Baur — Новогодняя (Dj Serzhikwen Blend)','','https://promodj.com/dj-serzhikwen/tracks/8009390'],
+  '11TiKO':['8009411','Ольга Серябкина x Sasha First — Эта Зима (11TiKO Blend)','','https://promodj.com/11tiko/tracks/8009411'],
+  'Menatara':['8009496','Хабиб — Ой мороз (Menatara & Denis Misharov Remix)','','https://promodj.com/menataramusicgroup/tracks/8009496'],
 };
 const TEASE = ['Руки! Развернём %.','Не подглядывай. До %.','Терпение. Снимем обёртку %.','Горячо, но рано. Ждём %.'];
 const TICKER = ['16 артистов','16 ремиксов','14–20 декабря','Горячее глинтвейна','Бесплатный сборник','Мандарины','Под омелой','Один человек — одна песня'];
@@ -1112,9 +1114,20 @@ function renderSite(){
 /* ---------- карточка пака: по клику внизу карточки раскрывается плеер PromoDJ и кнопка «Скачать» ---------- */
 /* Открыта может быть одна карточка: новая закрывает прежнюю, звук прошлогоднего пака глушится. */
 let openCard=null;
+/* Адрес страницы трека для кнопки в карточке. Основной путь — из записи (t[3]): адрес приходит
+   из приёмника тем, каким его дал автор трека. Запасной путь для записей без адреса — из профиля
+   артиста, потому что форма /tracks/<номер> без ника не работает: PromoDJ уводит по ней в общий
+   раздел «Треки» (жалоба 14.12.2026: «нажимаешь на иконку промо — перебрасывает просто на сам
+   портал, а не на страницу автора трека»). Форма /<ник>/tracks/<номер> сама разворачивается в
+   нужную страницу, каким бы ни был её тип — tracks, remixes или mixes. */
+function trackPage(i,t){
+  if(t[3])return t[3];
+  const prof=String(S.slots[i].url||'').trim().replace(/\/+$/,'');
+  return /^https?:\/\/promodj\.com\/[^\/?#]+$/i.test(prof)?prof+'/tracks/'+encodeURIComponent(t[0]):prof;
+}
 function cardPlayer(i){
   const t=newTrack(i);if(!t)return '';
-  const page=`https://promodj.com/tracks/${encodeURIComponent(t[0])}`;
+  const page=trackPage(i,t);
   const dl=t[2]?`<a class="btn card-dl" href="${esc(t[2])}" target="_blank" rel="noopener">Скачать трек</a>`
                :`<a class="btn card-dl" href="${page}" target="_blank" rel="noopener">Скачать на PromoDJ</a>`;
   return `<div class="card-play"><iframe title="Плеер PromoDJ: ${esc(S.slots[i].song)}" src="https://promodj.com/embed/${encodeURIComponent(t[0])}/small?play=1" allow="autoplay; encrypted-media" referrerpolicy="no-referrer"></iframe>

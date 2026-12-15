@@ -898,6 +898,11 @@ const NEW_TRACKS = {
   'DJ Serzhikwen':['8009390','Стрелки x Silver Ace, Alexx Slam, DJ Baur — Новогодняя (Dj Serzhikwen Blend)','','https://promodj.com/dj-serzhikwen/tracks/8009390'],
   '11TiKO':['8009411','Ольга Серябкина x Sasha First — Эта Зима (11TiKO Blend)','','https://promodj.com/11tiko/tracks/8009411'],
   'Menatara':['8009496','Хабиб — Ой мороз (Menatara & Denis Misharov Remix)','','https://promodj.com/menataramusicgroup/tracks/8009496'],
+  /* DJ Calypso, 15.12.2026: минимкис пришёл короткой ссылкой pdj.cc/fxBFV → promodj.com/vaduha1978/mixes/8009651.
+     На PromoDJ назван «DVIZH - Pre-NewYear PROMOution (Mixed by DJ Calypso)», но на карточке стоит «Новогодний
+     PROMOушен 2027 mix» — название приведено к карточке, чтобы slots[i].song и NEW_TRACKS[who][1] не расходились.
+     Трек лежит на профиле vaduha1978, а не calypsom: форма /vaduha1978/tracks/8009651 разворачивается в страницу микса. */
+  'DJ Calypso':['8009651','Новогодний PROMOушен 2027 mix','','https://promodj.com/vaduha1978/tracks/8009651'],
 };
 const TEASE = ['Руки! Развернём %.','Не подглядывай. До %.','Терпение. Снимем обёртку %.','Горячо, но рано. Ждём %.'];
 const TICKER = ['16 артистов','16 ремиксов','14–20 декабря','Горячее глинтвейна','Бесплатный сборник','Мандарины','Под омелой','Один человек — одна песня'];

@@ -133,23 +133,14 @@ h2{font:400 clamp(2.1rem,5.2vw,4.2rem)/1.06 var(--disp);margin:.2em 0 .25em}
 .card-art svg,.card-art img{display:block;width:100%;height:100%}
 .card-art img{object-fit:cover}
 div.card-art{cursor:default}
-/* maxmix: обложка с лицами, широкая карточка в конце витрины. Занимает два слота на широком
-   экране и на планшете, на телефоне — всю строку (там всего две колонки).
-   transform:none обязателен: карточки сетки «подпрыгивают» на 26px (nth-child(4n+2)), и
-   без сброса последняя строка сетки короче самой карточки — она вылезает вниз на 26px. */
-.card.card-maxmix{grid-column:span 2;border-color:var(--gold);transform:none}
-.card-maxmix .card-art{aspect-ratio:auto;height:clamp(180px,24vw,320px)}
-/* Обложка maxmix — квадратная картинка 1:1. В широкой полосе 4:1 от неё видна только середина:
-   поэтому картинка стоит по центру в полный рост, а по бокам — размытое увеличенное эхо той же
-   обложки (.mm-echo), чтобы не было пустых тёмных полей. На телефоне полоса уже, эхо не нужно. */
-.card-maxmix{position:relative;overflow:hidden}
-.card-maxmix .card-art{position:relative;overflow:hidden;background:#120a16}
-.card-maxmix .card-art img{position:relative;z-index:1;display:block;width:auto;height:100%;max-width:100%;margin:0 auto;aspect-ratio:1;object-fit:cover}
-.card-maxmix .card-art .pl,.card-maxmix .card-art .card-num{z-index:2}
-.card-maxmix .mm-echo{position:absolute;inset:-34px;z-index:0;background-size:cover;background-position:center;filter:blur(30px) brightness(.5) saturate(1.1);pointer-events:none}
-.card-maxmix .card-txt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 14px;padding:16px 18px 18px}
-.card-maxmix .card-song{font-size:clamp(1rem,1.6vw,1.28rem)}
-.card-maxmix .card-meta{margin-top:0}
+/* maxmix: широкая карточка в конце витрины — обложка слева, подписи справа.
+   Два слота на широком экране и на планшете; на телефоне — обычная карточка (обложка сверху).
+   transform:none обязателен: карточки витрины «подпрыгивают» на 26px, и последняя строка
+   сетки получалась короче самой карточки — она вылезала за низ на 26px. */
+.card.card-maxmix{grid-column:span 2;border-color:var(--gold);transform:none;flex-direction:row;align-items:center}
+.card-maxmix .card-art{flex:0 0 auto;width:min(46%,300px);height:auto;aspect-ratio:1}
+.card-maxmix .card-txt{flex:1 1 auto;min-width:0;padding:clamp(14px,2vw,26px)}
+.card-maxmix .card-song{font-size:clamp(1.05rem,1.7vw,1.45rem)}
 .card-art .pl{position:absolute;inset:0;display:grid;place-items:center;background:#0008;opacity:0;transition:opacity .15s;font-size:2.6rem;color:#fff}
 .card-art:hover .pl,.card-art:focus-visible .pl,.card.on .pl{opacity:1}
 .card-num{position:absolute;left:10px;top:10px;padding:2px 9px;border-radius:999px;background:var(--night);color:var(--gold);font:500 .74rem var(--mono)}
@@ -369,9 +360,8 @@ body::before{background:radial-gradient(62vw 60vh at 82% 16%,#ff146488 0,transpa
 @media (max-width:760px){
   .tracks .sec-head{min-height:0;padding-right:96px}
   .leg{right:-10px;width:112px;top:-10px}
-  .card.card-maxmix{grid-column:span 2}
-  .card-maxmix .card-art{height:clamp(140px,38vw,220px)}
-  .card-maxmix .mm-echo{display:none}
+  .card.card-maxmix{grid-column:span 2;flex-direction:column;align-items:stretch}
+  .card-maxmix .card-art{width:100%;aspect-ratio:1}
   .card-maxmix .card-txt{padding:12px 14px 14px}
   .card-maxmix .card-song{font-size:1rem}
 }
@@ -1152,8 +1142,7 @@ function buildDial(){
 function renderTrackCard(i){
   const s=cardSlot(i), bonus=isBonus(i), sec=isSecret(i), canPlay=cardPlayable(i);
   const dt=isMaxmix(i)?'maxmix':bonus?'Бонус':dayLabel(dropDate(i));
-  const echo=isMaxmix(i)&&COVER_IMG[cardSlot(i).cover]?`<span class="mm-echo" style="background-image:url('${COVER_IMG[cardSlot(i).cover]}')" aria-hidden="true"></span>`:'';
-  const art=`${echo}${cover(i,sec)}${canPlay?'<span class="pl" aria-hidden="true">▶</span>':''}<span class="card-num">${dt}</span>`;
+  const art=`${cover(i,sec)}${canPlay?'<span class="pl" aria-hidden="true">▶</span>':''}<span class="card-num">${dt}</span>`;
   const label=sec?'Подарок пока закрыт':canPlay?'Включить: '+s.song:'Трек выйдет '+dt;
   const top=bonus&&!canPlay?`<div class="card-art">${art}</div>`
     :`<button class="card-art" type="button" data-i="${i}" ${canPlay?'':'aria-disabled="true"'} aria-label="${esc(label)}">${art}</button>`;

@@ -138,12 +138,17 @@ h2{font:400 clamp(2.1rem,5.2vw,4.2rem)/1.06 var(--disp);margin:.2em 0 .25em}
 .card-art img{object-fit:cover}
 div.card-art{cursor:default}
 /* maxmix: широкая карточка в конце витрины — обложка слева, подписи справа.
-   Два слота на широком экране и на планшете; на телефоне — обычная карточка (обложка сверху).
+   Обложка — треть ширины карточки, то есть ровно размер соседних обложек; по высоте центрируется.
+   Вадим, 16.12.2026: «что не так с размером картинки?» — прежние жёсткие 300px были вдвое мельче
+   соседних обложек, а растягивание обложки по высоте карточки давало 800px и выглядело как баннер.
+   Ширина — три слота на широком экране: до maxmix 17 карточек, в четвёртой строке из четырёх
+   ячеек занято три, и три слота закрывают её целиком (на двух слотах справа оставалась пустая);
+   на планшете в строке три ячейки, там её закрывают два слота. На телефоне — обычная карточка.
    transform:none обязателен: карточки витрины «подпрыгивают» на 26px, и последняя строка
    сетки получалась короче самой карточки — она вылезала за низ на 26px. */
-.card.card-maxmix{grid-column:span 2;border-color:var(--gold);transform:none;flex-direction:row;align-items:center}
-.card-maxmix .card-art{flex:0 0 auto;width:min(46%,300px);height:auto;aspect-ratio:1}
-.card-maxmix .card-txt{flex:1 1 auto;min-width:0;padding:clamp(14px,2vw,26px)}
+.card.card-maxmix{grid-column:span 3;border-color:var(--gold);transform:none;flex-direction:row;align-items:stretch}
+.card-maxmix .card-art{flex:0 0 33.333%;width:33.333%;height:auto;aspect-ratio:1;align-self:center}
+.card-maxmix .card-txt{flex:1 1 auto;min-width:0;align-self:center;padding:clamp(14px,2vw,26px)}
 .card-maxmix .card-song{font-size:clamp(1.05rem,1.7vw,1.45rem)}
 .card-art .pl{position:absolute;inset:0;display:grid;place-items:center;background:#0008;opacity:0;transition:opacity .15s;font-size:2.6rem;color:#fff}
 .card-art:hover .pl,.card-art:focus-visible .pl,.card.on .pl{opacity:1}
@@ -290,7 +295,9 @@ body.has-player .cookie{bottom:110px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .card:nth-child(4n+2),.card:nth-child(4n+4){transform:none}
   .card:nth-child(3n+2){transform:translateY(22px)}
-  .card.card-maxmix{grid-column:span 2}
+  /* на планшете в строке три ячейки, а перед maxmix остаётся одна свободная: два слота туда
+     не влезают (maxmix уезжал на отдельную строку и оставлял справа две пустых). Берём всю строку. */
+  .card.card-maxmix{grid-column:1/-1}
   .row{grid-template-columns:44px 1fr 1fr}
   .row-h{display:none}
   .row{padding:8px 4px}
@@ -365,7 +372,7 @@ body::before{background:radial-gradient(62vw 60vh at 82% 16%,#ff146488 0,transpa
   .tracks .sec-head{min-height:0;padding-right:96px}
   .leg{right:-10px;width:112px;top:-10px}
   .card.card-maxmix{grid-column:span 2;flex-direction:column;align-items:stretch}
-  .card-maxmix .card-art{width:100%;aspect-ratio:1}
+  .card-maxmix .card-art{flex:none;width:100%;height:auto;aspect-ratio:1}
   .card-maxmix .card-txt{padding:12px 14px 14px}
   .card-maxmix .card-song{font-size:1rem}
 }

@@ -955,8 +955,15 @@ const NEW_TRACKS = {
   'MaksG':['8009609','MaksG — Новый год (Original Mix)','','https://promodj.com/maksg/tracks/8009609'],
   'DRoN TRuE':['8009925','Натали — Новогодняя (DRoN TRuE Remix)','','https://promodj.com/dron.true/tracks/8009925'],
   'DJ INNOXI':['8009727','RASA, IOWA — Синий иней (INNOXI Radio edit)','','https://promodj.com/djinnoxi/tracks/8009727'],
-  'DJ JON':['8010346','Filatov & Karas — Дед мороз не пришел (DJ JON Remix)[Radio Edit]','','https://promodj.com/jon-dj/tracks/8010346'],
+  /* DJ JON, 17.12.2026: название приведено к карточке — было «Дед мороз не пришел (DJ JON Remix)[Radio Edit]»,
+     а на карточке стоит «Дед Мороз не пришёл (DJ JON Remix) [Radio Edit]»; расходиться они не должны. */
+  'DJ JON':['8010346','Filatov & Karas — Дед Мороз не пришёл (DJ JON Remix) [Radio Edit]','','https://promodj.com/jon-dj/tracks/8010346'],
   'Dj Denis Arshavin':['8010467','Хлеб — Новогодняя (Dj Denis Arshavin Blend)','','https://promodj.com/arshavinmusic/tracks/8010467'],
+  /* DJ Just, 17.12.2026: ссылка на «Новогоднюю» пришла с метками pdj.cc (utm_source и т.п.) —
+     передавал чистый адрес. На PromoDJ название через «x» перед DJ TARANTINO, на карточке — «&»:
+     привёл к написанию карточки, чтобы slots[i].song и NEW_TRACKS[who][1] не расходились.
+     Трек опубликован 17 декабря, карточка заиграет в свой день — 20 декабря. */
+  'DJ Just':['8010537','GAYAZOV$ BROTHER$ & DJ TARANTINO & DJ DYXANIN — Новогодняя (DJ JUST Blend)','','https://promodj.com/dj..just/tracks/8010537'],
 };
 const TEASE = ['Руки! Развернём %.','Не подглядывай. До %.','Терпение. Снимем обёртку %.','Горячо, но рано. Ждём %.'];
 const TICKER = ['16 артистов','16 ремиксов','14–20 декабря','Горячее глинтвейна','Бесплатный сборник','Мандарины','Под омелой','Один человек — одна песня'];

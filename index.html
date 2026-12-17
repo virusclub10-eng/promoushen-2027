@@ -767,11 +767,14 @@ const MIX_TITLE = 'Новогодний PROMOушен 2027 mix';
 const MIX_DAY   = new Date(2026, 11, 22, 0, 0, 0);
 const MIX_LINK  = '';
 
-// Бонус вне расписания пака. Когда будет подтверждённая ссылка, заполнить track:
-// [номер PromoDJ, название, ссылка на файл или пустая строка, адрес трека PromoDJ].
+// Бонус вне расписания пака — VIP-версия «С Новым Годом!» на «Руки Вверх, SkyWee x DJ VIANET, !aesly».
+// 17.12.2026 трек пришёл (Вадим: «Закинь трек на сайт»): promodj.com/vaduha1978/remixes/8010854/...
+// Лежит на профиле vaduha1978 (не calypsom), поэтому адрес страницы — /vaduha1978/tracks/8010854 (сам
+// разворачивается в нужную страницу). Трек заполнен — карточка-бонус заиграет сразу.
 // NEW_TRACKS['DJ Calypso'] по-прежнему относится только к минимаксу.
 const CALYPSO_VIP = {
-  who:'DJ Calypso', song:'С Новым Годом! (DJ Calypso VIP Edit)', cover:'calypso-vip', track:null,
+  who:'DJ Calypso', song:'С Новым Годом! (DJ Calypso VIP Edit)', cover:'calypso-vip',
+  track:['8010854','С Новым Годом! (DJ Calypso VIP Edit)','','https://promodj.com/vaduha1978/tracks/8010854'],
 };
 
 // Последняя карточка: готовая обложка с лицами участников, не отдельный трек пака.

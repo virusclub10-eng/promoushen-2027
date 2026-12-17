@@ -810,7 +810,13 @@ const DEFAULT_SLOTS = [
   // (INNOXI Remix), заодно нужна обложка». BPM оставлен пустым, пока Вадим не назовёт число: на карточке
   // пустое поле честнее выдуманного. Обложка — src/poster-innoxi.js → covers/innoxi.jpg.
   {who:"DJ INNOXI", url:"https://promodj.com/djinnoxi", song:"RASA, IOWA — Синий иней (INNOXI Radio edit)", style:"Synthwave", bpm:"", status:"done", show:true, cover:"innoxi", note:'', demo:5, art:5},
-  {who:"DJ JON", url:"https://promodj.com/jon-dj", song:"Filatov & Karas — Дед Мороз не пришёл (DJ JON Remix) [Extended Mix]", style:"Club house", bpm:"", status:"free", show:true, cover:"jon", note:'', demo:null, art:8},
+  /* DJ JON, 16.12.2026: Вадим дал ссылку на трек, который заиграет с карточки, —
+     https://promodj.com/jon-dj/remixes/8010346/... Это Radio Edit (2:08), а на карточке
+     стояло «[Extended Mix]». Название приведено к ссылке: на PromoDJ написано
+     «Дед мороз не пришел (DJ JON Remix)[Radio Edit]», на карточке — с длинным тире,
+     прописной «Мороз» и без слитной скобки, как в остальных карточках пака.
+     Если в пак пойдёт Extended Mix — вернуть прежнее название и номер 8010346 заменить. */
+  {who:"DJ JON", url:"https://promodj.com/jon-dj", song:"Filatov & Karas — Дед Мороз не пришёл (DJ JON Remix) [Radio Edit]", style:"Club house", bpm:"", status:"free", show:true, cover:"jon", note:'', demo:null, art:8},
   // ушёл из проекта 12.12.2026, вернуть — раскомментировать и убрать ник из LEFT в app.js:
   // {who:"Dj Bliss", url:"https://promodj.com/djblisstonyb", song:"Joy to the World", style:"UK garage", bpm:132, status:"picked", show:false, note:'', demo:6, art:6},
   // ушёл из проекта 12.11.2026 (Владимир: «точно ничего делать не будет»), вернуть — раскомментировать и убрать из LEFT в app.js:
@@ -944,6 +950,7 @@ const NEW_TRACKS = {
   'MaksG':['8009609','MaksG — Новый год (Original Mix)','','https://promodj.com/maksg/tracks/8009609'],
   'DRoN TRuE':['8009925','Натали — Новогодняя (DRoN TRuE Remix)','','https://promodj.com/dron.true/tracks/8009925'],
   'DJ INNOXI':['8009727','RASA, IOWA — Синий иней (INNOXI Radio edit)','','https://promodj.com/djinnoxi/tracks/8009727'],
+  'DJ JON':['8010346','Filatov & Karas — Дед мороз не пришел (DJ JON Remix)[Radio Edit]','','https://promodj.com/jon-dj/tracks/8010346'],
 };
 const TEASE = ['Руки! Развернём %.','Не подглядывай. До %.','Терпение. Снимем обёртку %.','Горячо, но рано. Ждём %.'];
 const TICKER = ['16 артистов','16 ремиксов','14–20 декабря','Горячее глинтвейна','Бесплатный сборник','Мандарины','Под омелой','Один человек — одна песня'];
@@ -1096,8 +1103,10 @@ const LEFT = ['DJ DIFOX','GoodMax','KIRILLSLEM','JONYFACE','Pavladi','Red Line',
    Red Line вынут 12.12.2026 вместе с уходом: иначе миграция вернула бы его строку, а её в DEFAULT_SLOTS уже нет. */
 const ADDED = ['DJ Just'];
 /* песни, которые Вадим разрешил открыть (ник#2 — песня у артиста сменилась, перезаписать ещё раз): один раз ставим песню и галочку «На сайте», дальше решает штаб.
-   DJ Calypso — не песня, а обложка минимакса: она должна быть видна сразу, до 14 декабря (Вадим, 12.12.2026: «а я её не вижу»). */
-const OPENED = ['125BPM VAdim','11TiKO','Makhno','Dj Denis Arshavin','MaksG','WeLife','DJ Just','DRoN TRuE','Menatara','Denis Misharov','DJ Serzhikwen','Denis Misharov#2','MOONZIM','DJ JON','WeLife#2','DJ Calypso'];
+   DJ Calypso — не песня, а обложка минимакса: она должна быть видна сразу, до 14 декабря (Вадим, 12.12.2026: «а я её не вижу»).
+   DJ JON#2 — 16.12.2026 Вадим дал ссылку на Radio Edit: на карточке стояло «[Extended Mix]», у тех,
+   у кого лежит сохранёнка, название перезаписываем один раз (иначе карточка и плеер разойдутся). */
+const OPENED = ['125BPM VAdim','11TiKO','Makhno','Dj Denis Arshavin','MaksG','WeLife','DJ Just','DRoN TRuE','Menatara','Denis Misharov','DJ Serzhikwen','Denis Misharov#2','MOONZIM','DJ JON','WeLife#2','DJ Calypso','DJ JON#2'];
 /* стиль, который Вадим назвал позже: ставим один раз, дальше решает штаб */
 const STYLED = ['11TiKO','Makhno','Dj Denis Arshavin','MaksG','DJ Just','WeLife','DRoN TRuE','Menatara','Denis Misharov','DJ Serzhikwen','MOONZIM','DJ JON'];
 const MOVED = {'2026-12-10':'2026-12-01','2026-12-20':'2026-12-10','2026-12-27':'2026-12-14'};

@@ -137,22 +137,19 @@ h2{font:400 clamp(2.1rem,5.2vw,4.2rem)/1.06 var(--disp);margin:.2em 0 .25em}
 .card-art svg,.card-art img{display:block;width:100%;height:100%}
 .card-art img{object-fit:cover}
 div.card-art{cursor:default}
-/* maxmix: широкая карточка в конце витрины — обложка слева, подписи справа.
-   Обложка ровно размером с соседние: ширина карточки минус её внутренние промежутки, делённая на
-   число занятых слотов (--mix-span). Вадим, 16.12.2026: «что не так с размером картинки?» — прежние
-   жёсткие 300px были вдвое мельче соседних обложек, а растягивание обложки по высоте карточки давало
-   800px и выглядело как баннер.
-   Ширина карточки — остаток последней строки: сколько ячеек до неё не занято, столько слотов она и
-   берёт. Число живое: 17.12.2026 в витрину добавилась бонус-карточка DJ JON «Декабрь», остаток стал
-   другим, и его считает renderSite, кладя в переменную --mix-span на сетке (по умолчанию 3).
-   Остаток в одну ячейку на себя не берём — в такой узкой карточке подписи не помещаются, там maxmix
-   занимает строку целиком. На планшете и телефоне свои правила — переменная ниже по файлу.
-   transform:none обязателен: карточки витрины «подпрыгивают» на 26px, и последняя строка
-   сетки получалась короче самой карточки — она вылезала за низ на 26px. */
-.card.card-maxmix{grid-column:span var(--mix-span,3);border-color:var(--gold);transform:none;flex-direction:row;align-items:stretch}
-.card-maxmix .card-art{flex:0 0 calc((100% - (var(--mix-span,3) - 1) * var(--grid-gap,26px)) / var(--mix-span,3));width:calc((100% - (var(--mix-span,3) - 1) * var(--grid-gap,26px)) / var(--mix-span,3));height:auto;aspect-ratio:1;align-self:center}
-.card-maxmix .card-txt{flex:1 1 auto;min-width:0;align-self:center;padding:clamp(14px,2vw,26px)}
-.card-maxmix .card-song{font-size:clamp(1.05rem,1.7vw,1.45rem)}
+/* maxmix — обычная карточка размером с соседние (Вадим, 17.12.2026: «можно уменьшить карточку
+   мегамикса, чтобы не занимала 2 слота»). Прежние правила — широкая строка с обложкой слева и
+   подписями справа, ширина по остатку последней строки (--mix-span, считалась в renderSite) —
+   сняты, оставлен только золотой цвет рамки, чтобы maxmix выделялась среди прочих.
+   История: 16.12.2026 Вадим просил «картинка нормальных размеров слева, текст справа», потом
+   «что не так с размером картинки?» — отсюда и родилась широкая карточка. От неё отказались,
+   когда в витрине стало 19 карточек (бонус DJ JON «Декабрь»): maxmix занимала два слота в
+   последней строке и место справа от подписей оставалось пустым.
+   Ссылка на maxmix — последняя карточка, её строки (название, кнопка maxmix-large) идут в
+   подписи под обложкой, как у всех.
+   transform:none остаётся: карточки витрины «подпрыгивают» на 26px по чётности, а maxmix
+   последняя в строке — выравнивать её не нужно, пусть стоит ровно. */
+.card.card-maxmix{border-color:var(--gold);transform:none}
 .card-art .pl{position:absolute;inset:0;display:grid;place-items:center;background:#0008;opacity:0;transition:opacity .15s;font-size:2.6rem;color:#fff}
 .card-art:hover .pl,.card-art:focus-visible .pl,.card.on .pl{opacity:1}
 .card-num{position:absolute;left:10px;top:10px;padding:2px 9px;border-radius:999px;background:var(--night);color:var(--gold);font:500 .74rem var(--mono)}
@@ -298,10 +295,10 @@ body.has-player .cookie{bottom:110px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .card:nth-child(4n+2),.card:nth-child(4n+4){transform:none}
   .card:nth-child(3n+2){transform:translateY(22px)}
-  /* на планшете в строке три ячейки, а перед maxmix остаётся одна-две свободных: узкая карточка
-     дала бы обложку мельче соседних (Вадим, 16.12.2026: «что не так с размером картинки?»).
-     Берём всю строку и делим её на три — обложка снова размером с соседнюю. */
-  .card.card-maxmix{grid-column:1/-1;--mix-span:3}
+  /* maxmix теперь обычная карточка одного слота: ширину и обложку больше не считает renderSite,
+     а на планшете она стоит в своём ряду, как все (Вадим, 17.12.2026: «можно уменьшить карточку
+     мегамикса, чтобы не занимала 2 слота»). Свои правила для неё остались только на телефоне —
+     там она по-прежнему на всю ширину сетки. */
   .row{grid-template-columns:44px 1fr 1fr}
   .row-h{display:none}
   .row{padding:8px 4px}
@@ -375,10 +372,6 @@ body::before{background:radial-gradient(62vw 60vh at 82% 16%,#ff146488 0,transpa
 @media (max-width:760px){
   .tracks .sec-head{min-height:0;padding-right:96px}
   .leg{right:-10px;width:112px;top:-10px}
-  .card.card-maxmix{grid-column:span 2;--mix-span:2;flex-direction:column;align-items:stretch}
-  .card-maxmix .card-art{flex:none;width:100%;height:auto;aspect-ratio:1}
-  .card-maxmix .card-txt{padding:12px 14px 14px}
-  .card-maxmix .card-song{font-size:1rem}
 }
 /* первый экран: афиша */
 .hero{display:block;min-height:min(100svh,920px);padding:84px var(--gut) 26px;background:linear-gradient(100deg,#ff1464 0,#e0003f 45%,#7a0a3a 100%);overflow:hidden}
@@ -782,7 +775,9 @@ const CALYPSO_VIP = {
 };
 
 // Последняя карточка: готовая обложка с лицами участников, не отдельный трек пака.
-// maxmix занимает два слота на широком экране и на планшете, на телефоне — всю строку.
+// maxmix — обычная карточка одного слота, как у всех; отличается только золотой рамкой.
+// (16–17.12.2026 она была широкой строкой на два-три слота; Вадим 17.12.2026: «можно уменьшить
+// карточку мегамикса, чтобы не занимала 2 слота».)
 const CALYPSO_MAXMIX = {
   who:'DJ Calypso', song:'Новогодний PROMOушен 2027 maxmix', cover:'calypso-maxmix',
   source:'постеры/DJ-Calypso-микс-обложка-участники-2000.jpg', track:null,
@@ -1209,13 +1204,9 @@ function renderSite(){
   cards.splice(jon<0?cards.length:jon+1,0,N+2);
   cards.push(N+1);
   $('grid').innerHTML=cards.map(renderTrackCard).join('');
-  /* Сколько ячеек осталось в последней строке до maxmix (на широком экране четыре колонки): столько
-     слотов она и занимает, чтобы справа не зияла пустая ячейка. Остаток в одну ячейку не берём — в
-     такой узкой карточке подписи не помещаются, там maxmix занимает строку целиком. Значение живёт
-     в переменной на сетке; на планшете и телефоне её перебивают свои правила в style.css. */
-  const rest=(cards.length-1)%4;
-  const g=$('grid');
-  if(g.style)g.style.setProperty('--mix-span',rest>=2?rest:4);
+  /* Ширину maxmix больше не считаем: она обычная карточка одного слота (Вадим, 17.12.2026:
+     «можно уменьшить карточку мегамикса, чтобы не занимала 2 слота»). Прежний расчёт остатка
+     последней строки (--mix-span) снят вместе с широкой раскладкой в style.css. */
   openCard=null;
   $('heroNames').innerHTML=S.slots.filter(s=>s.who).map(s=>`<span>${esc(s.who)}</span>`).join('');
   $('names').innerHTML=S.slots.map((s,i)=>{

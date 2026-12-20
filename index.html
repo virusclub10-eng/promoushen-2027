@@ -1335,6 +1335,28 @@ $('grid').addEventListener('click',e=>{
 
 function buildTicker(){const one=TICKER.concat(S.slots.map(s=>s.who)).map(t=>`<span>${esc(t)}</span><span>✶</span>`).join('');$('ticker').innerHTML=one+one}
 
+/* ---------- оживляем фразы с датами: статичный текст начинает врать на следующий же день ---------- */
+/* Вадим, 15.12.2026: «Уже 15 число. Фраза уже как бы не актуальна»; 20.12.2026, снова:
+   «Сегодня 20 декабря. Думаю эта надпись уже не актуальна». Поэтому тут две вещи:
+   lastGiftDay — последний день подарков (FIRST_DROP + DROPS.length-1, это 20-е, НЕ PACK_DAY 21-е);
+   pastHint и heroLead берут даты отсюда и в последний день говорят «всё открыто». */
+const giftDays = (() => {
+  const last = new Date(FIRST_DROP);last.setDate(last.getDate()+DROPS.length-1);   /* 20 декабря */
+  const end  = new Date(last);end.setHours(24,0,0,0);                              /* полночь после: 21.12 00:00 */
+  return {last, end};
+})();
+function heroLead(){
+  const el=document.querySelector('.hero .lead');if(!el)return;
+  const n=S.slots.length;
+  /* «14 декабря» → «14»: берём число от первого дня, чтобы вышло «С 14 по 20 декабря» */
+  const d1=dayLabel(FIRST_DROP), d2=dayLabel(giftDays.last);
+  const days = Date.now() < giftDays.end.getTime()
+    ? `С ${d1.split(' ')[0]} по ${d2} разворачиваем все подарки.`
+    : `Подарки разворачивали с ${d1} по ${d2} — все открыты.`;
+  el.textContent=`${n} артистов, ${n} ремиксов, семь дней подарков перед Новым годом. ${days}`;
+}
+heroLead();
+
 /* Клик по кругу с лицом звук больше не включает: круг и ник под ним открывают страницу артиста
    на PromoDJ (Вадим, 14.12.2026). Обработчик кнопки прослушивания снят вместе с самой кнопкой;
    прошлогодние треки листаются в блоке «Прошлый сборник» (см. playPast и #pastList). */
@@ -1342,7 +1364,7 @@ function buildTicker(){const one=TICKER.concat(S.slots.map(s=>s.who)).map(t=>`<s
 /* ---------- отсчёт ---------- */
 function tickCount(){
   const left=FIRST_DROP-Date.now();
-  if(left<=0){$('countLabel').textContent='Подарки уже открываются';$('count').innerHTML='';return}
+  if(left<=0){$('countLabel').textContent=Date.now()<giftDays.end.getTime()?'Подарки уже открываются':'Все подарки открыты';$('count').innerHTML='';return}
   const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
   const p=n=>String(n).padStart(2,'0');
   $('count').innerHTML=[[d,'дней'],[p(h),'часов'],[p(m),'минут'],[p(s),'секунд']].map(([n,l])=>`<div class="cell"><b>${n}</b><span>${l}</span></div>`).join('');
@@ -1445,16 +1467,19 @@ function markPast(){document.querySelectorAll('#pastList li').forEach(li=>li.cla
 const pastOn=PAST.map((t,k)=>k).filter(k=>PAST[k][0]),plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
 /* Подсказка над прошлогодним сборником живёт по датам: до первого дня — обещание, в дни подарков —
    приглашение ждать следующий, после пака — «всё открыто». Иначе 15 декабря на сайте висит фраза
-   «Подарки откроются 14 декабря» (Вадим, 15.12.2026: «фраза уже как бы не актуальна»). */
+   «Подарки откроются 14 декабря» (Вадим, 15.12.2026: «фраза уже как бы не актуальна»).
+   20.12.2026, снова от Вадима: «Сегодня 20 декабря. Думаю эта надпись уже не актуальна» — речь про
+   «Подарки открываются до 20 декабря». Подарки кончаются в последний день выкладки (20-го), а не
+   в PACK_DAY (21-е — день сборки архива), поэтому граница считается по последнему дню подарков:
+   с самого утра последнего дня фраза уже «Все подарки открыты». */
 function pastHint(){
   const now=Date.now(), n=pastOn.length, cnt=`${n} ${plural(n,'трек','трека','треков')}`;
   const lead=$('pastLead'), tail=$('pastTail');
   if(now<FIRST_DROP.getTime()){
     lead.textContent=`Подарки откроются ${dayLabel(FIRST_DROP)}.`;
     tail.innerHTML=`А пока слушай прошлогодний сборник: <span id="pastN">${cnt}</span> уже играют`;
-  }else if(now<PACK_DAY.getTime()){
-    const last=new Date(FIRST_DROP);last.setDate(last.getDate()+DROPS.length-1);   /* последний день подарков — 20-го, не 21-го */
-    lead.textContent=`Подарки открываются до ${dayLabel(last)} — по нескольку в день.`;
+  }else if(now<giftDays.end.getTime()){
+    lead.textContent=`Подарки открываются до ${dayLabel(giftDays.last)} — по нескольку в день.`;
     tail.innerHTML=`Пока ждёшь новый — слушай прошлогодний сборник: <span id="pastN">${cnt}</span>`;
   }else{
     lead.textContent='Все подарки открыты.';

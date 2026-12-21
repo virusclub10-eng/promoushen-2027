@@ -1060,13 +1060,17 @@ const TICKER = ['16 артистов','16 ремиксов','14–20 декаб�
 // Прошлогодний пак: номер трека на PromoDJ (null — не нашли там; Вспышкин 7833914 — отдельный релиз Вадима, в пак не входил) и название из трек-листа.
 // Третий элемент — открытая ссылка на файл на Яндекс Диске. Есть она — играет <audio> (прямую ссылку
 // берём через публичный API Диска, см. diskPlay в app.js), нет — как раньше, плеер PromoDJ по номеру.
+// Ссылка на файл важнее номера: она может стоять и у трека, который на PromoDJ есть.
 // Вадим, 21.12.2026: «Мне нужно для прошлогоднего микса чтобы играл трек по ссылке. На промо его нет»
 // — ссылка https://disk.yandex.ru/d/p10uv44ArgT_Qg, файл «DВИЖ - Новогодний PROMOушен (Mixed by DJ
 // Calypso).mp3», 1:08:12. Прежний номер 7834039 миксом на PromoDJ не открывается (страница уводит в
 // профиль, embed отвечает «Материал заблокирован») — поэтому он снят, а не оставлен запасным путём.
+// Вадим, 21.12.2026 (там же, следом): «И чтобы этот трек на сайте заиграл» — про «Руки Вверх & SkyWee
+// - С новым годом! (DJ Calypso & Denis Misharov VIP Edit)», файл 9,7 МБ на Диске; у него номер на
+// PromoDJ остаётся (на случай, если ссылка когда-нибудь отвалится — видно, откуда брать запасной путь).
 const PAST_MIX = ['','DВИЖ — Новогодний PROMOушен (Mixed by DJ Calypso)','https://disk.yandex.ru/d/p10uv44ArgT_Qg'];
 const PAST = [
-  ["7832792", "Reflex - С Новым годом (WeLife x DJ Денис Аршавин Blend)"], [null, "Инна Маликова & Новые Самоцветы x Alexx Slam & KIRILLSLEM - Синий иней (GoodMax & DRoN TRuE Blend)"], [null, "Валерия - Метелица (Red Line & M1CH3L P & Makhno Remix)"], ["7832159", "Моя Мишель x Fevy, Iriser - Зима в сердце (125BPM & Menatara Blend)"], ["7835514", "Gayazovs Brothers x Eddie G - Новогодняя (JONYFACE & MOONZIM Blend)"], ["7832452", "5Утра x Sasha First & Eugene Star - Снег (Dj Serzhikwen & 11TiKO Blend)"], ["7832924", "Chris Yank - Холодно (DJ Bliss & DJ JON Remix)"], [null, "МС Вспышкин & Никифоровна - Новогодняя (DRoN TRuE & GoodMax Remix)"], [null, "Дискотека Авария - Новогодняя (Denis Misharov & DJ Calypso Remix)"], ["7832169", "Anna Asti x Arteez - Звенит январская вьюга (Makhno & Red Line & M1CH3L P Blend)"], ["7833039", "Песенка о снежинке (DJ KOSSS & MaksG Remix)"], [null, "СТРЕЛКИ - С Новым Годом (DJ Денис Аршавин x WeLife Blend)"], [null, "VESNA305 x Ramirez - Новый Год (11TiKO & DJ Serzhikwen Blend)"], ["7833575", "ONEIL, KANVISE, ARIS x Silver Nail, Matur, Etiiix - Happy New Year 2026 (MOONZIM & JONYFACE VIP Edit)"], [null, "Red Line & M1CH3L P - Елки (Extended Mix)"], ["7832434", "Руки Вверх & SkyWee - С новым годом! (DJ Calypso & Denis Misharov VIP Edit)"], [null, "Анита Цой - Новогодние игрушки (DJ KOSSS & MaksG Remix)"], ["7832405", "Фабрика Звёзд 3 - Новогодняя (DJ JON & DJ Bliss Remix, Extended Mix)"], [null, "Чи-Ли - Новый год в постели (DJ INNOXI & DIFOX Remix)"], ["7832379", "Мумий Тролль - С Новым годом, крошка (Menatara & 125BPM Remix)"], ["7833574", "Lil Jon, Kool-Aid Man x Lavrushkin - All I Really Want For Christmas (KIRILLSLEM & DJ INNOXI 'New Year' Blend)"]
+  ["7832792", "Reflex - С Новым годом (WeLife x DJ Денис Аршавин Blend)"], [null, "Инна Маликова & Новые Самоцветы x Alexx Slam & KIRILLSLEM - Синий иней (GoodMax & DRoN TRuE Blend)"], [null, "Валерия - Метелица (Red Line & M1CH3L P & Makhno Remix)"], ["7832159", "Моя Мишель x Fevy, Iriser - Зима в сердце (125BPM & Menatara Blend)"], ["7835514", "Gayazovs Brothers x Eddie G - Новогодняя (JONYFACE & MOONZIM Blend)"], ["7832452", "5Утра x Sasha First & Eugene Star - Снег (Dj Serzhikwen & 11TiKO Blend)"], ["7832924", "Chris Yank - Холодно (DJ Bliss & DJ JON Remix)"], [null, "МС Вспышкин & Никифоровна - Новогодняя (DRoN TRuE & GoodMax Remix)"], [null, "Дискотека Авария - Новогодняя (Denis Misharov & DJ Calypso Remix)"], ["7832169", "Anna Asti x Arteez - Звенит январская вьюга (Makhno & Red Line & M1CH3L P Blend)"], ["7833039", "Песенка о снежинке (DJ KOSSS & MaksG Remix)"], [null, "СТРЕЛКИ - С Новым Годом (DJ Денис Аршавин x WeLife Blend)"], [null, "VESNA305 x Ramirez - Новый Год (11TiKO & DJ Serzhikwen Blend)"], ["7833575", "ONEIL, KANVISE, ARIS x Silver Nail, Matur, Etiiix - Happy New Year 2026 (MOONZIM & JONYFACE VIP Edit)"], [null, "Red Line & M1CH3L P - Елки (Extended Mix)"], ["7832434", "Руки Вверх & SkyWee - С новым годом! (DJ Calypso & Denis Misharov VIP Edit)", "https://disk.yandex.ru/d/LwLpAviKDABSHw"], [null, "Анита Цой - Новогодние игрушки (DJ KOSSS & MaksG Remix)"], ["7832405", "Фабрика Звёзд 3 - Новогодняя (DJ JON & DJ Bliss Remix, Extended Mix)"], [null, "Чи-Ли - Новый год в постели (DJ INNOXI & DIFOX Remix)"], ["7832379", "Мумий Тролль - С Новым годом, крошка (Menatara & 125BPM Remix)"], ["7833574", "Lil Jon, Kool-Aid Man x Lavrushkin - All I Really Want For Christmas (KIRILLSLEM & DJ INNOXI 'New Year' Blend)"]
 ];
 
 // Обложки: рисуются кодом, картинок на диске нет. Позже заменяются настоящими.
@@ -1536,11 +1540,12 @@ function playPast(k){
 }
 function pastStep(d){
   const k=current==='pmix'?-1:+current.slice(1);
-  for(let j=1;j<=PAST.length;j++){const n=((k+d*j)%PAST.length+PAST.length)%PAST.length;if(PAST[n][0])return playPast(n)}
+  for(let j=1;j<=PAST.length;j++){const n=((k+d*j)%PAST.length+PAST.length)%PAST.length;if(PAST[n][0]||PAST[n][2])return playPast(n)}
 }
 function markPast(){document.querySelectorAll('#pastList li').forEach(li=>li.classList.toggle('on',current==='p'+li.dataset.k))}
-/* треки без ссылки на PromoDJ не показываем: появятся, как только впишем номер в PAST */
-const pastOn=PAST.map((t,k)=>k).filter(k=>PAST[k][0]),plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
+/* трек показываем, если есть чем играть: номер на PromoDJ или файл на Диске. Ни того, ни другого —
+   строки нет, появится, как только впишем номер или ссылку в PAST. */
+const pastOn=PAST.map((t,k)=>k).filter(k=>PAST[k][0]||PAST[k][2]),plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
 /* Подсказка над прошлогодним сборником живёт по датам: до первого дня — обещание, в дни подарков —
    приглашение ждать следующий, после пака — «всё открыто». Иначе 15 декабря на сайте висит фраза
    «Подарки откроются 14 декабря» (Вадим, 15.12.2026: «фраза уже как бы не актуальна»).
@@ -1564,7 +1569,7 @@ function pastHint(){
 }
 pastHint();
 $('pastH').textContent=`${pastOn.length} ${plural(pastOn.length,'трек','трека','треков')} прошлой зимы`;
-$('pastList').innerHTML=PAST.map(([id,t],k)=>!id?'':`<li data-k="${k}"><button type="button" aria-label="Включить: ${esc(t)}"><span class="go" aria-hidden="true">▶</span><span class="n">${String(pastOn.indexOf(k)+1).padStart(2,'0')}</span><span class="t">${esc(t)}</span><span class="pl" aria-hidden="true">слушать</span></button></li>`).join('');
+$('pastList').innerHTML=PAST.map(([id,t,file],k)=>(!id&&!file)?'':`<li data-k="${k}"><button type="button" aria-label="Включить: ${esc(t)}"><span class="go" aria-hidden="true">▶</span><span class="n">${String(pastOn.indexOf(k)+1).padStart(2,'0')}</span><span class="t">${esc(t)}</span><span class="pl" aria-hidden="true">слушать</span></button></li>`).join('');
 $('pastList').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)playPast(+b.closest('li').dataset.k)});
 $('pastMix').onclick=()=>playPast('mix');
 

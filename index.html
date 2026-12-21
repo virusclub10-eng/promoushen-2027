@@ -665,9 +665,12 @@ if (location.protocol !== 'file:') {
       <div class="lips" id="lips" aria-hidden="true"></div>
       <h2><span class="script">С наступающим!</span></h2>
       <p class="lead">Счастья, здоровья и исполнения задуманного. Жару принесём сами.</p>
+      <!-- Одна кнопка: Вадим, 21.12.2026 — «Кнопка Добавить в календарь уже не актуальна. Убирай ее,
+           а кнопку "Скачать сборник целиком" по центру». Снятая кнопка (btn-ghost) вела в Google
+           Календарь на 14 декабря — первый день подарков, он уже прошёл. Центрирование держит
+           .cta-center, текст кнопки по состоянию ставит renderPack (app.js). -->
       <div class="cta cta-center">
         <a class="btn btn-off" id="packFinalBtn" aria-disabled="true">Скачать сборник — откроется 21 декабря</a>
-        <a class="btn btn-ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20PROMO%D1%83%D1%88%D0%B5%D0%BD%202027&amp;dates=20261214T090000Z/20261214T093000Z" target="_blank" rel="noopener">Напомнить в календаре</a>
       </div>
     </section>
   </main>
